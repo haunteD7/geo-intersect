@@ -5,7 +5,8 @@ project(GeoIntersect
     LANGUAGES CXX
 )
 
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(spdlog REQUIRED)
@@ -21,6 +22,9 @@ add_executable(${PROJECT_NAME}
     src/Window.cpp
     src/Camera.cpp
     src/UIRenderer.cpp
+    src/Geometry.cpp
+    src/Scene.cpp
+    src/BodyRenderer.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE include)
@@ -32,3 +36,11 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     glm::glm-header-only
     imgui::imgui
 )
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(geometry_tests tests/geometry_tests.cpp src/Geometry.cpp)
+    target_include_directories(geometry_tests PRIVATE include)
+    target_link_libraries(geometry_tests PRIVATE glm::glm-header-only)
+    add_test(NAME geometry_tests COMMAND geometry_tests)
+endif()

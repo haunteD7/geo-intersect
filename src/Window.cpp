@@ -172,7 +172,7 @@ Window::Window()
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_COMPAT_PROFILE);
 
     initialized_ = true;
-    window_ = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Later", nullptr, nullptr);
+    window_ = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "GeoIntersect - Cone and Frustum", nullptr, nullptr);
     if (!window_)
     {
         spdlog::error("Failed to create GLFW window");

@@ -5,6 +5,7 @@
 #include "Camera.h"
 #include "Scene.h"
 #include "RendererContext.h"
+#include "BodyRenderer.h"
 #include "UIRenderer.h"
 #include "Window.h"
 
@@ -36,7 +37,7 @@ public:
     }
 
 private:
-    std::tuple<UIRenderer> renderers_;
+    std::tuple<BodyRenderer, UIRenderer> renderers_;
     RendererContext context_;
     glm::ivec2 viewport_{0};
     bool valid_ = false;

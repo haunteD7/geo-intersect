@@ -16,6 +16,7 @@ public:
     bool initialize(const RendererContext &context);
     void shutdown();
 
+    void edit_scene(Scene &scene, Camera &camera) const;
     void begin_frame() const;
     void render(const Scene &scene, const Camera &camera, const RendererContext &context) const;
     void end_frame() const;
