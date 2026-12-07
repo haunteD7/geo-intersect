@@ -32,6 +32,11 @@ int Application::run()
 
     Scene scene;
     Camera camera;
+    const glm::ivec2 viewport = renderer.get_viewport();
+    if (viewport.x > 0 && viewport.y > 0)
+    {
+        camera.set_aspect(static_cast<float>(viewport.x) / static_cast<float>(viewport.y));
+    }
 
     ImGuiIO& io = ImGui::GetIO();
 
@@ -49,6 +54,15 @@ int Application::run()
             std::visit([&](const auto &current_event)
                        {
                 using EventType = std::decay_t<decltype(current_event)>;
+                if constexpr (std::is_same_v<EventType, WindowResizeEvent>)
+                {
+                    renderer.resize({current_event.width, current_event.height});
+                    if (current_event.width > 0 && current_event.height > 0)
+                    {
+                        camera.set_aspect(static_cast<float>(current_event.width) /
+                                          static_cast<float>(current_event.height));
+                    }
+                }
                 }, event);
         }
 

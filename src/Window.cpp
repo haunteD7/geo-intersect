@@ -181,7 +181,10 @@ Window::Window()
     
     glfwMakeContextCurrent(window_);
     glfwSetWindowUserPointer(window_, this);
-    glfwGetCursorPos(window_, &cursor_pos_.x, &cursor_pos_.y);
+    double cursor_x = 0.0;
+    double cursor_y = 0.0;
+    glfwGetCursorPos(window_, &cursor_x, &cursor_y);
+    cursor_pos_ = {static_cast<float>(cursor_x), static_cast<float>(cursor_y)};
     cursor_prev_pos_ = cursor_pos_;
     glfwSetFramebufferSizeCallback(window_, framebuffer_size_callback);
     glfwSetWindowCloseCallback(window_, close_callback);
@@ -260,12 +263,12 @@ bool Window::is_mouse_button_pressed(MouseButton button) const noexcept
     return input_state(mouse_button_states_, button);
 }
 
-glm::dvec2 Window::get_cursor_pos() const noexcept
+glm::vec2 Window::get_cursor_pos() const noexcept
 {
     return cursor_pos_;
 }
 
-glm::dvec2 Window::get_cursor_prev_pos() const noexcept
+glm::vec2 Window::get_cursor_prev_pos() const noexcept
 {
     return cursor_prev_pos_;
 }
@@ -286,8 +289,8 @@ void Window::cursor_position_callback(GLFWwindow *window, double x, double y)
 {
     auto *self = static_cast<Window *>(glfwGetWindowUserPointer(window));
     self->cursor_prev_pos_ = self->cursor_pos_;
-    self->cursor_pos_ = {x, y};
-    self->events_.emplace(MouseMoveEvent{x, y});
+    self->cursor_pos_ = {static_cast<float>(x), static_cast<float>(y)};
+    self->events_.emplace(MouseMoveEvent{self->cursor_pos_.x, self->cursor_pos_.y});
 }
 
 void Window::mouse_button_callback(GLFWwindow *window, int button, int action, int modifiers)
@@ -305,7 +308,7 @@ void Window::mouse_button_callback(GLFWwindow *window, int button, int action, i
 void Window::scroll_callback(GLFWwindow *window, double x_offset, double y_offset)
 {
     auto *self = static_cast<Window *>(glfwGetWindowUserPointer(window));
-    self->events_.emplace(MouseScrollEvent{x_offset, y_offset});
+    self->events_.emplace(MouseScrollEvent{static_cast<float>(x_offset), static_cast<float>(y_offset)});
 }
 
 void Window::key_callback(GLFWwindow *window, int key, int, int action, int modifiers)

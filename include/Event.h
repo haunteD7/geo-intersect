@@ -182,8 +182,8 @@ struct WindowCloseEvent
 
 struct MouseMoveEvent
 {
-    double x;
-    double y;
+    float x;
+    float y;
 };
 
 struct MouseButtonEvent
@@ -195,8 +195,8 @@ struct MouseButtonEvent
 
 struct MouseScrollEvent
 {
-    double x_offset;
-    double y_offset;
+    float x_offset;
+    float y_offset;
 };
 
 struct KeyEvent

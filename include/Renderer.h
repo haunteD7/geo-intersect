@@ -26,9 +26,7 @@ public:
     void end_frame() const;
     void set_clear_color(glm::vec4 color);
     
-    const glm::dmat3 &get_proj_matrix() const noexcept { return context_.projection_matrix; }
     const glm::ivec2 &get_viewport() const noexcept { return viewport_; }
-    double get_aspect() const noexcept { return aspect_; }
     const RendererContext &get_context() const noexcept { return context_; }
 
     template <typename RendererType>
@@ -40,7 +38,6 @@ public:
 private:
     std::tuple<UIRenderer> renderers_;
     RendererContext context_;
-    glm::ivec2 viewport_;
-    double aspect_;
+    glm::ivec2 viewport_{0};
     bool valid_ = false;
 };

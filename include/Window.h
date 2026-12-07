@@ -28,8 +28,8 @@ public:
     bool poll_event(Event &event);
     bool is_key_pressed(Key key) const noexcept;
     bool is_mouse_button_pressed(MouseButton button) const noexcept;
-    glm::dvec2 get_cursor_pos() const noexcept;
-    glm::dvec2 get_cursor_prev_pos() const noexcept;
+    glm::vec2 get_cursor_pos() const noexcept;
+    glm::vec2 get_cursor_prev_pos() const noexcept;
 
     GLFWwindow *get_impl() const noexcept;
 private:
@@ -45,6 +45,6 @@ private:
     std::queue<Event> events_;
     std::array<bool, static_cast<std::size_t>(Key::Menu) + 1> key_states_{};
     std::array<bool, static_cast<std::size_t>(MouseButton::Button8) + 1> mouse_button_states_{};
-    glm::dvec2 cursor_pos_{0.0};
-    glm::dvec2 cursor_prev_pos_{0.0};
+    glm::vec2 cursor_pos_{0.0f};
+    glm::vec2 cursor_prev_pos_{0.0f};
 };
